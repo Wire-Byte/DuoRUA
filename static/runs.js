@@ -25,3 +25,10 @@ RUNS.forEach(([, name], k) => {
   tabs.append(b);
 });
 show(0, false);
+
+const allVideos = [...document.querySelectorAll("video")];
+allVideos.forEach(v => {
+  v.addEventListener("play", () => {
+    allVideos.forEach(o => { if (o !== v && !o.paused) o.pause(); });
+  });
+});
