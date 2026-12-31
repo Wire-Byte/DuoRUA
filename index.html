@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuoRUA: Full-Duplex Human-Robot Interaction While Acting</title>
+<meta name="description" content="DuoRUA is a full-duplex robot-use agent. It says its next step before it commits to it, and keeps listening while it speaks and moves.">
+<meta property="og:title" content="DuoRUA: Full-Duplex Human-Robot Interaction While Acting">
+<meta property="og:description" content="A robot-use agent that says its next step first, and keeps listening while it speaks and moves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wire-byte.github.io/DuoRUA/">
+<meta property="og:image" content="https://wire-byte.github.io/DuoRUA/static/figures/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="DuoRUA: Full-Duplex Human-Robot Interaction While Acting">
+<meta name="citation_arxiv_id" content="2612.46803">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>DuoRUA: Full-Duplex Human&#8209;Robot Interaction While Acting</h1>
+  <p class="authors">
+    <span>Yicheng Shi<sup>1,2,*</sup>,</span> <span>Zhe Wu<sup>3,*</sup>,</span> <span>Shiyuan Dong<sup>2,*</sup>,</span>
+    <span>Jianrong Cai<sup>2</sup>,</span> <span>Yirun Sun<sup>4</sup>,</span> <span>Xintao Chao<sup>1,2</sup>,</span>
+    <span>Peibo Sun<sup>2</sup>,</span> <span>Yunkai Gao<sup>3,†</sup>,</span> <span>Fang Chen<sup>2,†</sup>,</span> <span>Yan Wang<sup>1,†</sup></span>
+  </p>
+  <p class="affils">
+    <span><sup>1</sup>Tsinghua University</span> <span><sup>2</sup>Shanghai Jiao Tong University</span>
+    <span><sup>3</sup>University of Chinese Academy of Sciences</span> <span><sup>4</sup>Fudan University</span>
+  </p>
+  <p class="notes"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding authors</p>
+  <nav class="links" aria-label="Paper links">
+    <a href="https://arxiv.org/pdf/2612.46803">Paper</a>
+    <a href="https://arxiv.org/abs/2612.46803">arXiv</a>
+    <a href="#video">Video</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<main>
+<section class="wide" id="video">
+  <video controls playsinline preload="metadata" poster="static/videos/duorua.jpg">
+    <source src="static/videos/duorua.mp4" type="video/mp4">
+  </video>
+  <p class="caption">Turn the sound on: you hear the recorded runs. Robot and person are both simulated.</p>
+</section>
+
+<section class="lead">
+  <p>The robot <b class="speak">says its next step</b> before it commits to it, <b class="listen">keeps listening</b> while it talks,
+  and <b class="act">keeps moving</b> while the plan changes.</p>
+</section>
+
+<section class="wide">
+  <figure>
+    <img src="static/figures/teaser.webp" width="2421" height="1167" alt="A robot arm carries milk to a basket and says: Next, the butter. The person answers while it is still talking: Actually, the orange juice next. The arm goes on to the orange juice. Four small scenes show a question, a swap, a stop and a remark to someone else.">
+    <figcaption>The robot carries the milk and says what it will take next. The person changes that step, and the arm does not stop. Illustration.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Abstract</h2>
+  <p>Robot-use agents let a vision-language model operate a robot through tools, and recent ones can be interrupted while they move.
+  They still leave it to the person to notice a mistake, and the goal of a silent arm can become clear too late to correct it.
+  We present DuoRUA, a full-duplex robot-use agent that says its next step before it commits to it. It sees the scene through cameras
+  alone, keeps listening while it speaks and moves, and changes only the step that an answer refers to. In simulation with simulated
+  people, announcing the next step raises on-time success after a wrong first choice from 67.8% to 85.8%, a larger gain than perfect
+  hearing brings to a silent robot. Speaking first pays off only if the robot can listen at the same time, unless it stops to wait for
+  an answer. An interactive robot should therefore make its intention known early as well as react quickly.</p>
+</section>
+
+<section class="wide" id="runs">
+  <h2>Runs in simulation</h2>
+  <p class="intro">Each clip is one logged test run, with the sound of that run. They were picked to show different replies, and one of them fails.
+  In the images the arm follows the logged joint angles, and the objects are simulated again from the same start.</p>
+  <div class="tabs" role="tablist" aria-label="Runs"></div>
+  <video id="clip" controls playsinline preload="none"></video>
+  <p class="caption" id="cliptext" aria-live="polite"></p>
+</section>
+
+<section class="wide">
+  <h2>How it works</h2>
+  <figure>
+    <img loading="lazy" src="static/figures/method.webp" width="2567" height="1167" alt="Diagram of DuoRUA. A plan written once at the start fills an agenda with the steps now, next and later. Speaking announces the next step, listening stays open and edits one step, and acting checks before every grasp.">
+  </figure>
+  <div class="cols">
+    <p><b class="speak">Speaks.</b> It says the next step in a few words as soon as it is known, and once more if nobody answers. It falls silent when the person starts to talk.</p>
+    <p><b class="listen">Listens.</b> The microphone never closes. Each reply is read against what the robot has just said, so &ldquo;not that one&rdquo; finds its object.</p>
+    <p><b class="act">Acts.</b> Every step can change until the gripper closes or opens. While a reply comes in, the arm keeps moving where all remaining goals allow it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <h3>One sentence helps more than a perfect ear</h3>
+  <p>The first choice of the robot is wrong, and a simulated person can correct it. On-time success in %, 2,115 starts on 47 LIBERO goals.</p>
+  <div class="bars" role="img" aria-label="On-time success: DuoRUA 85.8 percent, silent robot with ideal ear 76.7, robot that asks and waits 76.1, silent robot 67.8, half-duplex robot 53.9.">
+    <div class="me"><span>DuoRUA</span><i style="--v:85.8"></i><b>85.8</b></div>
+    <div><span>Silent, ideal ear</span><i style="--v:76.7"></i><b>76.7</b></div>
+    <div><span>Asks and waits</span><i style="--v:76.1"></i><b>76.1</b></div>
+    <div><span>Silent</span><i style="--v:67.8"></i><b>67.8</b></div>
+    <div><span>Half-duplex</span><i style="--v:53.9"></i><b>53.9</b></div>
+  </div>
+  <p class="caption">The half-duplex robot says the same words, but its microphone is closed while it talks. With 5 s more time, DuoRUA and the robot that asks succeed equally often.</p>
+
+  <h3>What people can change</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Ability</th><th>Example</th><th>Runs</th><th>Silent</th><th>DuoRUA</th></tr></thead>
+    <tbody>
+      <tr><td>Redirect a wrong first choice</td><td>&ldquo;Wait, the orange juice.&rdquo;</td><td>2,115</td><td>67.8</td><td><b>85.8</b></td></tr>
+      <tr><td>Change the step in progress</td><td>&ldquo;Wait, not the milk.&rdquo;</td><td>200</td><td>37.5</td><td><b>86.0</b></td></tr>
+      <tr><td>Edit a later step, one arm</td><td>&ldquo;Actually, the orange juice next.&rdquo;</td><td>400</td><td>57.8</td><td><b>72.0</b></td></tr>
+      <tr><td>Edit a later step, two arms</td><td></td><td>180</td><td>23.3</td><td><b>56.7</b></td></tr>
+      <tr><td>Reply without a name</td><td>&ldquo;No.&rdquo; &ldquo;The other one.&rdquo;</td><td>470</td><td>6.8</td><td><b>17.7</b></td></tr>
+      <tr><td>Stop</td><td>&ldquo;Hold on.&rdquo;</td><td>235</td><td><b>95.3</b></td><td>94.9</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">On-time success in %. The announcement helps corrections; it does not change replies such as &ldquo;hold on&rdquo;.</p>
+
+  <h3>When it pays to speak</h3>
+  <figure><img loading="lazy" src="static/figures/when.svg" width="687" height="202" alt="Three charts: on-time success rises when the announcement starts about five seconds or more before the point of no return; the gain grows with the share of wrong first choices; and results for requests that fit several objects.">
+  <figcaption>The sentence has to start about five seconds before the point of no return, and it gains little when the robot is rarely wrong.</figcaption></figure>
+
+  <h3>Why it has to listen while it talks and moves</h3>
+  <figure class="narrow"><img loading="lazy" src="static/figures/duplex.svg" width="366" height="312" alt="On-time success of the silent, half-duplex, turn-taking and DuoRUA robots, split by when the person speaks and by the kind of edit.">
+  <figcaption>Of the people who correct DuoRUA, 88.1% start while it is still talking. With one arm, a turn-taking robot is as good at plain edits of a later step, but it is never on time when the person changes the item in its hand or the place where it goes (0 of 200 runs, DuoRUA 172).</figcaption></figure>
+</section>
+
+<section>
+  <h2>Limits</h2>
+  <p>All results come from simulation (LIBERO and RoboTwin 2.0), and the people are programs with synthetic voices. In most tests the first
+  choice is wrong by design. Tests on a real robot are under way. When a model also writes the code that moves the arm, DuoRUA is on time in
+  92 of 300 runs, against 62 for the silent robot and 11 for the model alone.</p>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <pre><code>@article{shi2026duorua,
+  title   = {DuoRUA: Full-Duplex Human-Robot Interaction While Acting},
+  author  = {Shi, Yicheng and Wu, Zhe and Dong, Shiyuan and Cai, Jianrong and Sun, Yirun and
+             Chao, Xintao and Sun, Peibo and Gao, Yunkai and Chen, Fang and Wang, Yan},
+  journal = {arXiv preprint arXiv:2612.46803},
+  year    = {2026}
+}</code></pre>
+</section>
+</main>
+
+<footer><p>Page layout after <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p></footer>
+<script src="static/runs.js"></script>
+</body>
+</html>
