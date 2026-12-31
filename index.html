@@ -61,12 +61,17 @@
 <section>
   <h2>Abstract</h2>
   <p>Robot-use agents let a vision-language model operate a robot through tools, and recent ones can be interrupted while they move.
-  They still leave it to the person to notice a mistake, and the goal of a silent arm can become clear too late to correct it.
-  We present DuoRUA, a full-duplex robot-use agent that says its next step before it commits to it. It sees the scene through cameras
-  alone, keeps listening while it speaks and moves, and changes only the step that an answer refers to. In simulation with simulated
-  people, announcing the next step raises on-time success after a wrong first choice from 67.8% to 85.8%, a larger gain than perfect
-  hearing brings to a silent robot. Speaking first pays off only if the robot can listen at the same time, unless it stops to wait for
-  an answer. An interactive robot should therefore make its intention known early as well as react quickly.</p>
+  They still leave it to the person to notice a mistake, and the goal of a silent arm often becomes clear so late that the
+  correction comes late or not at all. We present DuoRUA, a full-duplex robot-use agent that says its next step while this step
+  can still be changed. Its mouth, ear and hand work at the same time and share one agenda, in which every step has its own
+  version and point of no return. The robot reads a reply in the light of what it has just said and changes only the step that the
+  reply refers to, even while it carries another item. It sees the scene through cameras alone. In simulation with simulated
+  people, announcing the next step raises on-time success after a wrong first choice from 67.8% to 85.8%, twice the gain that
+  perfect hearing brings to a silent robot. Most people answer while the robot is still talking. If its microphone closes during
+  its own speech, on-time success drops to 53.9%, below that of the silent robot. When the person changes the step in progress,
+  DuoRUA succeeds in 86.0% of the runs, and a robot that takes turns in none. The announcement also helps when vision-language
+  models choose the objects, plan the steps or write the motion code themselves. An interactive robot should therefore make its
+  intention known early, and keep listening while it speaks and moves.</p>
 </section>
 
 <section class="wide" id="runs">
@@ -171,8 +176,8 @@
 
 <section>
   <h2>Limits</h2>
-  <p>All results come from simulation (LIBERO and RoboTwin 2.0), and the people are programs with synthetic voices. In most tests the first
-  choice is wrong by design. Tests on a real robot are under way. When a model also writes the code that moves the arm, DuoRUA is on time in
+  <p>All numbers on this page come from simulation (LIBERO and RoboTwin 2.0), where the people are programs with synthetic voices. In most tests the first
+  choice is wrong by design. The runs on the real robot are examples, and tests on it are under way. When a model also writes the code that moves the arm, DuoRUA is on time in
   92 of 300 runs, against 62 for the silent robot and 11 for the model alone.</p>
 </section>
 
