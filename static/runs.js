@@ -3,8 +3,7 @@ const RUNS = [
   ["redirect", "Change the current goal", "“No, pick up the front bowl instead.” The arm glides on while the person speaks and turns to the new bowl before it closes the gripper.."],
   ["putback", "Take back the item in the hand", "“The cream cheese is refused.” The robot already holds it, so it puts it back on the table and goes on with the tomato sauce."],
   ["askback", "Answer without a name", "“Incorrect, my friend.” names no item. The robot offers one while it keeps carrying the juice, and the person says which one it should be."],
-  ["cancel", "Cancel a later step", "“The butter won’t be served.” Step 2 is dropped, and step 1 goes on without a pause."],
-  ["fail", "A run that fails", "The dialogue goes right: the robot asks, the person agrees. The run still fails, because the cream cheese ends up leaning on the milk and does not count as in the basket."]
+  ["cancel", "Cancel a later step", "“The butter won’t be served.” Step 2 is dropped, and step 1 goes on without a pause."]
 ];
 const tabs = document.querySelector(".tabs"), video = document.getElementById("clip"), text = document.getElementById("cliptext");
 function show(k, play) {
