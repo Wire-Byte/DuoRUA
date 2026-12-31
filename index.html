@@ -60,18 +60,17 @@
 
 <section>
   <h2>Abstract</h2>
-  <p>In recent robot-use agents, the person speaks and the robot listens while it acts. Noticing a mistake is left to the person, and
-  with a silent arm this often happens too late. We let the robot take the initiative. DuoRUA is a full-duplex robot-use agent
-  that says its next step while this step can still be changed, and the person can interrupt it at any moment, while it speaks or
-  moves. Its mouth, ear and hand work at the same time on one agenda, in which every step has its own point of no return. The
-  robot reads a reply in the light of what it has just said and changes only the step that the reply refers to, even while it
-  carries another item. It sees the scene through cameras alone. In simulation with simulated people, announcing the next step
-  raises on-time success after a wrong first choice from 67.8% to 85.8%, twice the gain that perfect hearing brings to a silent
-  robot. But most people answer while the robot is still talking. If its microphone closes during its own speech, on-time success
-  drops to 53.9%, below that of the silent robot. When the person changes the step in progress, DuoRUA succeeds in 86.0% of the
-  runs, and a robot that takes turns in none. The announcement also helps when vision-language models choose the objects, plan the
-  steps or write the motion code themselves. Speaking first brings the correction earlier, and full duplex lets the robot act on
-  it.</p>
+  <p>Robots that follow spoken instructions are mostly listeners: a person speaks, and the robot acts. When the robot gets something
+  wrong, the person finds out only by watching it move, and by then it is often too late to correct it. What changes if the robot
+  speaks up first? We present DuoRUA, a full-duplex robot-use agent that says what it is about to do while there is still time to
+  change it. The person can interrupt at any moment, because the robot keeps listening while it talks and moves. When a correction
+  comes, the robot changes only the step the person means and carries on with the rest. It sees the scene through cameras alone.
+  In simulation with simulated people, when the robot's first choice is wrong, speaking up first raises the share of tasks
+  finished on time from 67.8% to 85.8%. This depends on being interruptible: when the robot stops listening during its own speech,
+  the share falls to 53.9%, lower than if it had said nothing. Listening while moving matters too. When the person changes the
+  step in progress, DuoRUA succeeds in 86.0% of the runs, while a robot that does not listen while it moves succeeds in none.
+  Speaking up first also helps when vision-language models choose the objects, plan the steps or write the motion code. Robots
+  that work with people should say what they are about to do, and keep listening while they say it.</p>
 </section>
 
 <section class="wide" id="runs">
