@@ -60,18 +60,18 @@
 
 <section>
   <h2>Abstract</h2>
-  <p>Robot-use agents let a vision-language model operate a robot through tools, and recent ones can be interrupted while they move.
-  They still leave it to the person to notice a mistake, and the goal of a silent arm often becomes clear so late that the
-  correction comes late or not at all. We present DuoRUA, a full-duplex robot-use agent that says its next step while this step
-  can still be changed. Its mouth, ear and hand work at the same time and share one agenda, in which every step has its own
-  version and point of no return. The robot reads a reply in the light of what it has just said and changes only the step that the
-  reply refers to, even while it carries another item. It sees the scene through cameras alone. In simulation with simulated
-  people, announcing the next step raises on-time success after a wrong first choice from 67.8% to 85.8%, twice the gain that
-  perfect hearing brings to a silent robot. Most people answer while the robot is still talking. If its microphone closes during
-  its own speech, on-time success drops to 53.9%, below that of the silent robot. When the person changes the step in progress,
-  DuoRUA succeeds in 86.0% of the runs, and a robot that takes turns in none. The announcement also helps when vision-language
-  models choose the objects, plan the steps or write the motion code themselves. An interactive robot should therefore make its
-  intention known early, and keep listening while it speaks and moves.</p>
+  <p>In recent robot-use agents, the person speaks and the robot listens while it acts. Noticing a mistake is left to the person, and
+  with a silent arm this often happens too late. We let the robot take the initiative. DuoRUA is a full-duplex robot-use agent
+  that says its next step while this step can still be changed, and the person can interrupt it at any moment, while it speaks or
+  moves. Its mouth, ear and hand work at the same time on one agenda, in which every step has its own point of no return. The
+  robot reads a reply in the light of what it has just said and changes only the step that the reply refers to, even while it
+  carries another item. It sees the scene through cameras alone. In simulation with simulated people, announcing the next step
+  raises on-time success after a wrong first choice from 67.8% to 85.8%, twice the gain that perfect hearing brings to a silent
+  robot. But most people answer while the robot is still talking. If its microphone closes during its own speech, on-time success
+  drops to 53.9%, below that of the silent robot. When the person changes the step in progress, DuoRUA succeeds in 86.0% of the
+  runs, and a robot that takes turns in none. The announcement also helps when vision-language models choose the objects, plan the
+  steps or write the motion code themselves. Speaking first brings the correction earlier, and full duplex lets the robot act on
+  it.</p>
 </section>
 
 <section class="wide" id="runs">
