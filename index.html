@@ -79,45 +79,45 @@
 </section>
 
 <section class="wide" id="real-robot">
-  <h2>Runs on a real UR5e</h2>
-  <p class="intro">Recorded on a physical UR5e arm with a Robotiq 2F-85 gripper and calibrated RGB-D sensing, running Fast-RUA-4B-SFT with the DuoRUA full-duplex loop. Each run is shown from both a side demo camera and the calibrated overhead view, with synchronized speech and chat bubbles.</p>
+  <h2>Runs on a real robot</h2>
+  <p class="intro">Each pair shows one run on a real UR5e arm with a Robotiq 2F-85 gripper, recorded from a side camera and the calibrated overhead RGB-D camera. Fast-RUA-4B-SFT writes the plan, and DuoRUA speaks the next step and keeps listening while the arm moves. Turn the sound on to hear both voices.</p>
 
   <div class="real-block">
-    <h3>1. Mid-air target redirect (bowl &rarr; plate)</h3>
-    <p class="real-desc">The robot picks up the tomato and carries it toward the white bowl. As it announces &ldquo;On the white bowl&mdash;&rdquo;, the person cuts in (&ldquo;Wait, put it on the plate instead.&rdquo;); the arm halts above the bowl before releasing and places the tomato onto the plate.</p>
+    <h3>Change the place before release</h3>
     <div class="real-grid">
       <figure>
         <video controls playsinline preload="metadata" poster="static/videos/real_tomato_side.jpg">
           <source src="static/videos/real_tomato_side.mp4" type="video/mp4">
         </video>
-        <figcaption>Side view &middot; Tomato redirect with live barge-in</figcaption>
+        <figcaption>Side view</figcaption>
       </figure>
       <figure>
         <video controls playsinline preload="metadata" poster="static/videos/real_tomato_global.jpg">
           <source src="static/videos/real_tomato_global.mp4" type="video/mp4">
         </video>
-        <figcaption>Overhead RGB-D view &middot; Tomato redirect with live barge-in</figcaption>
+        <figcaption>Overhead view</figcaption>
       </figure>
     </div>
+    <p class="caption">&ldquo;Wait, put it on the plate instead.&rdquo; The robot carries the tomato to the white bowl and announces &ldquo;On the white bowl&mdash;&rdquo; before opening the gripper. The person cuts in while it is still talking; the arm halts above the bowl, keeps holding the tomato, and lowers it onto the plate.</p>
   </div>
 
   <div class="real-block">
-    <h3>2. Collaborative block stacking (mid-flight color swap &amp; second floor)</h3>
-    <p class="real-desc">Asked to start a block house with the yellow cube on the blue base, the arm moves toward the yellow cube while reporting the scene. The person interrupts mid-flight to switch to the red cube; the arm redirects immediately, stacks the red cube gently on the blue base, and follows up by stacking the yellow cube on top.</p>
+    <h3>Change the block before grasp</h3>
     <div class="real-grid">
       <figure>
         <video controls playsinline preload="metadata" poster="static/videos/real_blocks_side.jpg">
           <source src="static/videos/real_blocks_side.mp4" type="video/mp4">
         </video>
-        <figcaption>Side view &middot; Interactive block house with mid-flight color swap</figcaption>
+        <figcaption>Side view</figcaption>
       </figure>
       <figure>
         <video controls playsinline preload="metadata" poster="static/videos/real_blocks_global.jpg">
           <source src="static/videos/real_blocks_global.mp4" type="video/mp4">
         </video>
-        <figcaption>Overhead RGB-D view &middot; Interactive block house with mid-flight color swap</figcaption>
+        <figcaption>Overhead view</figcaption>
       </figure>
     </div>
+    <p class="caption">&ldquo;Wait, stop! Let&rsquo;s make the house wall red instead.&rdquo; Asked to place the yellow cube on the blue block, the robot lists the blocks on the table and moves toward the yellow cube. The person cuts in before the gripper closes; the arm stops, turns to the red cube, stacks it on the blue block, and then places the yellow cube on top when asked.</p>
   </div>
 </section>
 

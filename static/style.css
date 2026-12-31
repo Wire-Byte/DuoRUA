@@ -32,11 +32,11 @@ figcaption,.caption{color:var(--grey);font-size:15.5px;line-height:1.5;margin:12
 .tabs button:hover{border-color:var(--grey)}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px}.cols p{margin:0}
-.real-block{margin-top:30px}
-.real-block h3{margin:0 0 8px;text-align:center}
-.real-desc{color:var(--grey);font-size:15.5px;line-height:1.55;max-width:860px;margin:0 auto 14px;text-align:center;text-wrap:pretty}
+.real-block{margin-top:34px}
+.real-block h3{margin:0 0 14px;text-align:center}
 .real-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .real-grid figcaption{margin-top:8px;font-size:14.5px}
+.real-block>.caption{margin-top:14px}
 .bars{margin:18px 0 0}
 .bars div{display:grid;grid-template-columns:150px 1fr 48px;align-items:center;gap:12px;height:38px}
 .bars i{display:block;height:20px;width:calc(var(--v)*1%);background:var(--bar);border-radius:0 4px 4px 0}
