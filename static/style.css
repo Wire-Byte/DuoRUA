@@ -53,3 +53,11 @@ footer{text-align:center;color:var(--grey);font-size:14px;padding:28px 20px 48px
 .bars div{grid-template-columns:118px 1fr 40px;gap:8px;font-size:15px}th:nth-child(2),td:nth-child(2){display:none}th,td{padding:9px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (min-width: 720px) { td:first-child { white-space: nowrap; } }
+
+.real-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0}
+.real-tabs button{font-size:14px;padding:8px 5px;line-height:1.4}
+#real-panel{margin-top:24px}
+.real-grid figure{min-width:0}
+.earlier-runs{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.earlier-runs summary{cursor:pointer;color:var(--grey)}
+@media(max-width:720px){.real-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.real-tabs button{font-size:13px}.real-grid{grid-template-columns:minmax(0,1fr)}}

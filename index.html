@@ -83,19 +83,29 @@
 
 <section class="wide" id="real-robot">
   <h2>Runs on a real robot</h2>
-  <p class="intro">Each pair shows one run on a real UR5e arm with a Robotiq 2F-85 gripper, recorded from a side camera and the calibrated overhead RGB-D camera. Fast-RUA-4B-SFT writes the plan, and DuoRUA speaks the next step and keeps listening while the arm moves. Turn the sound on to hear both voices.</p>
-
+  <p class="intro">Ten runs on a UR5e arm with a Robotiq 2F-85 gripper, each shown from two cameras. Turn on sound to hear the dialogue.</p>
+  <div class="tabs real-tabs" role="tablist" aria-label="Real robot runs"></div>
+  <div id="real-panel" role="tabpanel" tabindex="0" class="real-block">
+    <h3 id="real-title"></h3>
+    <div class="real-grid">
+      <figure><video id="real-main" controls playsinline preload="none"></video><figcaption>Side view</figcaption></figure>
+      <figure><video id="real-global" controls playsinline preload="none"></video><figcaption>Overhead view</figcaption></figure>
+    </div>
+    <p class="caption" id="real-caption" aria-live="polite"></p>
+    <p class="caption" id="real-error" role="status" hidden>Video could not load. Please try the other view or reload the page.</p>
+  </div>
+  <details class="earlier-runs"><summary>Earlier runs</summary>
   <div class="real-block">
     <h3>Change the place before release</h3>
     <div class="real-grid">
       <figure>
-        <video controls playsinline preload="metadata" poster="static/videos/real_tomato_side.jpg">
+        <video controls playsinline preload="none" poster="static/videos/real_tomato_side.jpg">
           <source src="static/videos/real_tomato_side.mp4" type="video/mp4">
         </video>
         <figcaption>Side view</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="metadata" poster="static/videos/real_tomato_global.jpg">
+        <video controls playsinline preload="none" poster="static/videos/real_tomato_global.jpg">
           <source src="static/videos/real_tomato_global.mp4" type="video/mp4">
         </video>
         <figcaption>Overhead view</figcaption>
@@ -108,13 +118,13 @@
     <h3>Change the block before grasp</h3>
     <div class="real-grid">
       <figure>
-        <video controls playsinline preload="metadata" poster="static/videos/real_blocks_side.jpg">
+        <video controls playsinline preload="none" poster="static/videos/real_blocks_side.jpg">
           <source src="static/videos/real_blocks_side.mp4" type="video/mp4">
         </video>
         <figcaption>Side view</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="metadata" poster="static/videos/real_blocks_global.jpg">
+        <video controls playsinline preload="none" poster="static/videos/real_blocks_global.jpg">
           <source src="static/videos/real_blocks_global.mp4" type="video/mp4">
         </video>
         <figcaption>Overhead view</figcaption>
@@ -122,6 +132,7 @@
     </div>
     <p class="caption">&ldquo;Wait, stop! Let&rsquo;s make the house wall red instead.&rdquo; Asked to place the yellow cube on the blue block, the robot lists the blocks on the table and moves toward the yellow cube. The person cuts in before the gripper closes; the arm stops, turns to the red cube, stacks it on the blue block, and then places the yellow cube on top when asked.</p>
   </div>
+  </details>
 </section>
 
 <section class="wide">
@@ -193,5 +204,7 @@
 
 <footer><p>Page layout after <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p></footer>
 <script src="static/runs.js"></script>
+<script src="static/real-runs-data.js"></script>
+<script src="static/real-runs.js"></script>
 </body>
 </html>
