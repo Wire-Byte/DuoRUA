@@ -33,7 +33,6 @@
     <a href="https://arxiv.org/pdf/2612.46803">Paper</a>
     <a href="https://arxiv.org/abs/2612.46803">arXiv</a>
     <a href="#video">Video</a>
-    <a href="#real-robot">Real Robot</a>
     <a href="#bibtex">BibTeX</a>
   </nav>
 </header>
@@ -79,60 +78,6 @@
   <div class="tabs" role="tablist" aria-label="Runs"></div>
   <video id="clip" controls playsinline preload="none"></video>
   <p class="caption" id="cliptext" aria-live="polite"></p>
-</section>
-
-<section class="wide" id="real-robot">
-  <h2>Runs on a real robot</h2>
-  <p class="intro">Ten runs on a UR5e arm with a Robotiq 2F-85 gripper, each shown from two cameras. Turn on sound to hear the dialogue.</p>
-  <div class="tabs real-tabs" role="tablist" aria-label="Real robot runs"></div>
-  <div id="real-panel" role="tabpanel" tabindex="0" class="real-block">
-    <h3 id="real-title"></h3>
-    <div class="real-grid">
-      <figure><video id="real-main" controls playsinline preload="none"></video><figcaption>Side view</figcaption></figure>
-      <figure><video id="real-global" controls playsinline preload="none"></video><figcaption>Overhead view</figcaption></figure>
-    </div>
-    <p class="caption" id="real-caption" aria-live="polite"></p>
-    <p class="caption" id="real-error" role="status" hidden>Video could not load. Please try the other view or reload the page.</p>
-  </div>
-  <details class="earlier-runs"><summary>Earlier runs</summary>
-  <div class="real-block">
-    <h3>Change the place before release</h3>
-    <div class="real-grid">
-      <figure>
-        <video controls playsinline preload="none" poster="static/videos/real_tomato_side.jpg">
-          <source src="static/videos/real_tomato_side.mp4" type="video/mp4">
-        </video>
-        <figcaption>Side view</figcaption>
-      </figure>
-      <figure>
-        <video controls playsinline preload="none" poster="static/videos/real_tomato_global.jpg">
-          <source src="static/videos/real_tomato_global.mp4" type="video/mp4">
-        </video>
-        <figcaption>Overhead view</figcaption>
-      </figure>
-    </div>
-    <p class="caption">&ldquo;Wait, put it on the plate instead.&rdquo; The robot carries the tomato to the white bowl and announces &ldquo;On the white bowl&mdash;&rdquo; before opening the gripper. The person cuts in while it is still talking; the arm halts above the bowl, keeps holding the tomato, and lowers it onto the plate.</p>
-  </div>
-
-  <div class="real-block">
-    <h3>Change the block before grasp</h3>
-    <div class="real-grid">
-      <figure>
-        <video controls playsinline preload="none" poster="static/videos/real_blocks_side.jpg">
-          <source src="static/videos/real_blocks_side.mp4" type="video/mp4">
-        </video>
-        <figcaption>Side view</figcaption>
-      </figure>
-      <figure>
-        <video controls playsinline preload="none" poster="static/videos/real_blocks_global.jpg">
-          <source src="static/videos/real_blocks_global.mp4" type="video/mp4">
-        </video>
-        <figcaption>Overhead view</figcaption>
-      </figure>
-    </div>
-    <p class="caption">&ldquo;Wait, stop! Let&rsquo;s make the house wall red instead.&rdquo; Asked to place the yellow cube on the blue block, the robot lists the blocks on the table and moves toward the yellow cube. The person cuts in before the gripper closes; the arm stops, turns to the red cube, stacks it on the blue block, and then places the yellow cube on top when asked.</p>
-  </div>
-  </details>
 </section>
 
 <section class="wide">
@@ -186,7 +131,7 @@
 <section>
   <h2>Limits</h2>
   <p>All numbers on this page come from simulation (LIBERO and RoboTwin 2.0), where the people are programs with synthetic voices. In most tests the first
-  choice is wrong by design. The runs on the real robot are examples, and tests on it are under way. When a model also writes the code that moves the arm, DuoRUA is on time in
+  choice is wrong by design. When a model also writes the code that moves the arm, DuoRUA is on time in
   92 of 300 runs, against 62 for the silent robot and 11 for the model alone.</p>
 </section>
 
@@ -204,7 +149,5 @@
 
 <footer><p>Page layout after <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p></footer>
 <script src="static/runs.js"></script>
-<script src="static/real-runs-data.js"></script>
-<script src="static/real-runs.js?v=2"></script>
 </body>
 </html>
