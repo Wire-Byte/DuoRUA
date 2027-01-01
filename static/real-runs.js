@@ -18,7 +18,7 @@
     ['main', 'global'].forEach((view, i) => {
       const base = `static/videos/real_demo${run.id}_${view}`;
       players[i].poster = `${base}.jpg`;
-      players[i].src = `${base}.mp4`;
+      players[i].src = `${base}.mp4?v=2`;
       players[i].load();
     });
     [...tabs.children].forEach((button, i) => {
