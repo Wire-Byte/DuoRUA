@@ -12,6 +12,7 @@ const REAL_RUNS = [
   ["real_demo4", "Place on “the other one”", "“No, the other one.” Carrying the tomato toward the basket, DuoRUA announces the destination. The person corrects it without naming the plate, and the arm steers mid-carry to place the tomato on the plate."],
   ["real_demo5", "Change the destination", "“Wait, put it on the plate instead.” After picking up the tomato for the basket, DuoRUA hears the new target in flight, acknowledges the switch, and delivers the tomato to the plate."],
   ["real_demo6", "Put it back", "“Wait, not the tomato. Put it back.” The robot already holds the tomato on the way to the basket. It aborts the placement mid-air, returns the tomato to the table, and releases it."],
+  ["real_demo7", "Slow down, stop, resume", "“Take it slow.” → “Hold on.” → “Go ahead.” Three live controls in one run: the arm slows down to 0.5× speed in motion, halts immediately on command, and resumes smoothly to finish placing the red block on the plate."],
   ["real_demo8", "Ignore a bystander aside", "“YiCheng Shi, did you buy milk?” While moving the tomato to the plate, the person speaks to someone else nearby. DuoRUA recognizes the remark is not directed at it and keeps moving without pausing."]
 ];
 
@@ -51,7 +52,7 @@ function mountRuns(runs, tabs, video, text, controlsId, ver) {
 }
 
 mountRuns(RUNS, document.getElementById("simtabs") || document.querySelector("#runs .tabs"), document.getElementById("clip"), document.getElementById("cliptext"), "clip", "");
-mountRuns(REAL_RUNS, document.getElementById("realtabs"), document.getElementById("realclip"), document.getElementById("realcliptext"), "realclip", "6");
+mountRuns(REAL_RUNS, document.getElementById("realtabs"), document.getElementById("realclip"), document.getElementById("realcliptext"), "realclip", "7");
 
 const allVideos = [...document.querySelectorAll("video")];
 allVideos.forEach(v => {
