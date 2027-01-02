@@ -14,7 +14,7 @@
 <meta name="citation_title" content="DuoRUA: Full-Duplex Human-Robot Interaction While Acting">
 <meta name="citation_arxiv_id" content="2612.46803">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/style.css?v=4">
 </head>
 <body>
 <header class="hero">
@@ -33,6 +33,7 @@
     <a href="https://arxiv.org/pdf/2612.46803">Paper</a>
     <a href="https://arxiv.org/abs/2612.46803">arXiv</a>
     <a href="#video">Video</a>
+    <a href="#real-runs">Real Robot</a>
     <a href="#bibtex">BibTeX</a>
   </nav>
 </header>
@@ -75,9 +76,27 @@
   <h2>Runs in simulation</h2>
   <p class="intro">Each clip is one logged test run, with the sound of that run. These are successful runs, picked to show different replies.
   In the images the arm follows the logged joint angles, and the objects are simulated again from the same start.</p>
-  <div class="tabs" role="tablist" aria-label="Runs"></div>
+  <div class="tabs" id="simtabs" role="tablist" aria-label="Simulation runs"></div>
   <video id="clip" controls playsinline preload="none"></video>
   <p class="caption" id="cliptext" aria-live="polite"></p>
+</section>
+
+<section class="wide" id="real-runs">
+  <h2>Runs on a real robot</h2>
+  <p class="intro">Eight real-world runs on a UR5e arm with a Robotiq 2F-85 gripper and calibrated RGB-D cameras.
+  Turn the sound on to hear both the person and DuoRUA speaking in real time.</p>
+  <div class="tabs tabs-grid-4" id="realtabs" role="tablist" aria-label="Real-robot runs"></div>
+  <div class="dual-video">
+    <figure>
+      <p class="vlabel">Demo view</p>
+      <video id="realclip" controls playsinline preload="none"></video>
+    </figure>
+    <figure>
+      <p class="vlabel">Global view</p>
+      <video id="realclip-global" controls muted playsinline preload="none"></video>
+    </figure>
+  </div>
+  <p class="caption" id="realcliptext" aria-live="polite"></p>
 </section>
 
 <section class="wide">
@@ -148,6 +167,6 @@
 </main>
 
 <footer><p>Page layout after <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p></footer>
-<script src="static/runs.js"></script>
+<script src="static/runs.js?v=4"></script>
 </body>
 </html>
